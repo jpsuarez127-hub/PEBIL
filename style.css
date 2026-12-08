@@ -1,0 +1,32 @@
+:root{--bg:#faf9f5;--card:#fff;--ink:#141413;--mut:#6b6a63;--line:#e8e6dc;--acc:#d97757;--blue:#6a9bcc;--green:#788c5d;--gray:#b0aea5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1e1d;--ink:#faf9f5;--mut:#b0aea5;--line:#3a3935}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1f1e1d;--ink:#faf9f5;--mut:#b0aea5;--line:#3a3935}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.2}
+header{padding:56px 0 28px}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;letter-spacing:.04em}
+h1{font-size:clamp(32px,6vw,52px);margin:14px 0 10px}
+h1 em{color:var(--acc);font-style:normal}
+.lead{color:var(--mut);max-width:62ch;font-size:18px}
+section{margin:36px 0}
+h2{font-size:28px;margin:0 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:20px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+code,.eq{font-family:ui-monospace,Menlo,Consolas,monospace}
+.eq{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px;font-size:14.5px;overflow-x:auto;white-space:pre}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ctl{display:grid;grid-template-columns:100px 1fr 46px;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.ctl output{text-align:right;font-family:ui-monospace,monospace;color:var(--mut)}
+.chart{overflow-x:auto}
+svg{width:100%;height:auto;min-width:300px;display:block}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:6px}
+.stat b{color:var(--ink)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0 0}
+ol{padding-left:20px}li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mut);font-size:14px}

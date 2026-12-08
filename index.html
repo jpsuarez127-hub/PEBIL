@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modelo de contagio: Odisea vs Spider-Man</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<header>
+<span class="tag">Modelo matemático · Python</span>
+<h1>Cuando una película se <em>contagia</em></h1>
+<p class="lead">Un modelo sencillo que trata la fama de una película como una epidemia: la gente se “contagia” de ganas de verla, y después se aburre. El código lo compara con los datos reales de <b>Odisea</b> y <b>Spider-Man</b>.</p>
+</header>
+
+<section>
+<h2>La idea: tres grupos</h2>
+<div class="grid3">
+<div class="card"><h3><span class="dot" style="background:var(--gray)"></span>N · Nuevos</h3>Gente que todavía no se ha interesado en la película. Empieza en 100 − chispa.</div>
+<div class="card"><h3><span class="dot" style="background:var(--acc)"></span>C · Contagiados</h3>Gente interesada ahora mismo. <b>Esta es la curva que se compara</b> con los datos diarios.</div>
+<div class="card"><h3><span class="dot" style="background:var(--blue)"></span>A · Aburridos</h3>Gente que ya perdió el interés y no vuelve.</div>
+</div>
+</section>
+
+<section>
+<h2>Las fórmulas (cada día)</h2>
+<div class="eq">nuevos    = contagio × C × N / 100
+aburridos = aburrimiento × C
+
+N = N − nuevos
+C = C + nuevos − aburridos
+A = A + aburridos</div>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><h3>Contagio</h3>Qué tan rápido se corre la voz. Más alto = el pico llega antes y es más fuerte.</div>
+<div class="card"><h3>Aburrimiento</h3>Qué tan rápido se pierde el interés. Más alto = la curva cae pronto.</div>
+<div class="card"><h3>Chispa</h3>Cuántos interesados hay el día 1. Si es muy baja, la película tarda en arrancar.</div>
+</div>
+</section>
+
+<section>
+<h2>Pruébalo tú mismo</h2>
+<p class="lead" style="font-size:16px">Mueve los controles. Igual que en el código, <code>C</code> se escala después para que su pico coincida con el pico real de los datos.</p>
+<div class="sim" id="sim"></div>
+</section>
+
+<section>
+<h2>Qué hace el código, paso a paso</h2>
+<ol>
+<li><b>modelo()</b> corre las fórmulas día por día y devuelve la curva de contagiados <code>C</code>.</li>
+<li>Lee los datos diarios de cada película y los ordena por fecha.</li>
+<li>Crea sliders: <b>inicio</b> (desde qué fecha empieza el contagio), contagio, aburrimiento y chispa.</li>
+<li>Corre el modelo desde la fecha de inicio y escala <code>C</code> al pico real: <code>C / C.max() × pico_real</code>.</li>
+<li>Calcula el <b>error</b> = diferencia promedio entre modelo y datos, como % del pico. Entre más bajo, mejor ajuste.</li>
+<li>Dibuja ambas películas lado a lado: línea sólida = datos reales, punteada = modelo.</li>
+</ol>
+<p style="color:var(--mut)">Nota: esta página no tiene los datos reales (viven en tu variable <code>datos</code> del notebook), por eso solo muestra la forma del modelo.</p>
+</section>
+
+<footer>Hecho para JP · Modelo de contagio con N, C y A</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
